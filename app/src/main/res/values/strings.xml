@@ -3,6 +3,7 @@
     <string name="name_hint">Your name</string>
     <string name="say_hello">Say hello</string>
     <string name="error_empty_name">Please write something first.</string>
+    <string name="error_no_internet">No internet connection. Please connect and try again.</string>
     <string name="error_unavailable">Can\'t reach the server. Check your connection and try again.</string>
     <string name="error_timeout">The server took too long to respond. Please try again.</string>
     <string name="error_generic">Something went wrong. Please try again.</string>

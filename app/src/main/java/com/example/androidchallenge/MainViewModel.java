@@ -44,13 +44,17 @@ public class MainViewModel extends ViewModel {
         this.executor = executor;
     }
 
-    public void sayHello(String name) {
+    public void sayHello(String name, boolean isConnected) {
         if (state.getValue().isLoading()) {
             return;
         }
         String trimmedName = name.trim();
         if (trimmedName.isEmpty()) {
             state.setValue(UiState.errorState(R.string.error_empty_name));
+            return;
+        }
+        if (!isConnected) {
+            state.setValue(UiState.errorState(R.string.error_no_internet));
             return;
         }
         state.setValue(UiState.loadingState());

@@ -20,6 +20,24 @@ greeting it returns on screen.
 - Handle the cases a real user would hit.
 - Write the tests you think are necessary.
 
+## Cases handled
+
+| Situation | What the user sees |
+|---|---|
+| Name is empty or only spaces | "Please write something first." — no request is sent |
+| Name has extra spaces | Spaces are trimmed before sending (`"  Biru  "` → "Hello, Biru!") |
+| Very long name | Input is limited to 50 characters; the greeting wraps and stays centered |
+| No internet connection (e.g. airplane mode) | "No internet connection. Please connect and try again." — no request is sent |
+| Server is not running or unreachable | "Can't reach the server. Check your connection and try again." |
+| Server does not answer | Gives up after 5 seconds: "The server took too long to respond. Please try again." |
+| Any other server error | "Something went wrong. Please try again." |
+| Retrying after an error | Tapping the button again sends a fresh request |
+| Tapping the button repeatedly | Only one request is sent; the button is disabled and a spinner shows while loading |
+| Rotating the screen during or after a request | The result is kept — the state lives in the ViewModel, not the Activity |
+| Keyboard opens / system bars | Content is padded so the keyboard and system bars never cover the button |
+| Network work | Runs on a background thread, so the screen never freezes |
+| Leaving the screen | The gRPC channel is shut down in `onCleared()` |
+
 ## Run
 1. Use JDK 17-21 for Gradle (Gradle 8.14.5 does not support JDK 25+).
 2. Start the server: `./gradlew :server:run` (plaintext, port 50051).

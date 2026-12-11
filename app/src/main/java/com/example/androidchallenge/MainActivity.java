@@ -1,5 +1,7 @@
 package com.example.androidchallenge;
 
+import android.net.ConnectivityManager;
+import android.net.NetworkCapabilities;
 import android.os.Bundle;
 import android.view.View;
 
@@ -31,7 +33,7 @@ public class MainActivity extends AppCompatActivity {
             return WindowInsetsCompat.CONSUMED;
         });
 
-        viewModel = new ViewModelProvider(this,MainViewModel.FACTORY).get(MainViewModel.class);
+        viewModel = new ViewModelProvider(this, MainViewModel.FACTORY).get(MainViewModel.class);
         viewModel.getState().observe(this, state -> {
             binding.progress.setVisibility(state.isLoading() ? View.VISIBLE : View.GONE);
             binding.btn.setEnabled(!state.isLoading());
@@ -45,6 +47,14 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void sayHello() {
-        viewModel.sayHello(String.valueOf(binding.nameInput.getText()));
+        viewModel.sayHello(String.valueOf(binding.nameInput.getText()), isConnected());
+    }
+
+    private boolean isConnected() {
+        ConnectivityManager connectivityManager = getSystemService(ConnectivityManager.class);
+        NetworkCapabilities capabilities =
+                connectivityManager.getNetworkCapabilities(connectivityManager.getActiveNetwork());
+        return capabilities != null
+                && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
     }
 }
