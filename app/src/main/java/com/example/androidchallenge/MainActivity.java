@@ -16,6 +16,8 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        binding.infoTxt.setText("Hello");
+
         // TODO (candidate): call the Greeter.SayHello gRPC service and show the reply on screen.
         // Server: ./gradlew :server:run  (emulator reaches host at 10.0.2.2:50051, plaintext)
     }
