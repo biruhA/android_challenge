@@ -48,10 +48,15 @@ public class MainViewModel extends ViewModel {
         if (state.getValue().isLoading()) {
             return;
         }
+        String trimmedName = name.trim();
+        if (trimmedName.isEmpty()) {
+            state.setValue(UiState.errorState(R.string.error_empty_name));
+            return;
+        }
         state.setValue(UiState.loadingState());
         executor.execute(() -> {
             try {
-                state.postValue(UiState.successState(repository.sayHello(name.trim())));
+                state.postValue(UiState.successState(repository.sayHello(trimmedName)));
             } catch (StatusRuntimeException e) {
                 state.postValue(UiState.errorState(errorMessageFor(e.getStatus().getCode())));
             }
